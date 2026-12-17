@@ -31,7 +31,7 @@ PI_COLORS = {
     "Joke": {"bg": "#FFC000", "text": "black"},
     "Febe": {"bg": "#70AD47", "text": "white"},
     "Jan": {"bg": "#996600", "text": "white"},
-    "Reina": {"bg": "#7030A0", "text": "white"},
+    "Lotte": {"bg": "#7030A0", "text": "white"},
     "Marjolein": {"bg": "#D81B60", "text": "white"},
     "Krijn": {"bg": "#1F4E79", "text": "white"}
 }
@@ -43,7 +43,7 @@ PRESENTERS = {
     "Joke": ["Hendrik", "Negisa", "Noah", "Caroline"],
     "Febe": ["Sofie", "Wies", "Maud"],
     "Jan": ["Niamh"],
-    "Reina": ["Lotte", "Ola"],
+    "Lotte": ["Ola"],
     "Marjolein": ["Irene", "Leoni", "Janneke"],
     "Krijn": ["Marije"]
 }
@@ -55,7 +55,7 @@ TECHNICIANS = {
     "Joke": ["Joeke"],
     "Febe": ["Susan", "Meggy"],
     "Jan": ["Daan"],
-    "Reina": [],
+    "Lotte": [],
     "Marjolein": ["Kiki", "Richard"]
 }
 
