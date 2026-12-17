@@ -266,6 +266,14 @@ current_date = datetime.now().date()
 # row order, so a schedule that runs past New Year is read correctly.
 row_dates = dict(zip(df.index, infer_dates(df["Date"].tolist(), current_date)))
 upcoming_row = None
+upcoming_special = None
+
+# Meetings that are one session instead of the four presentation slots. The
+# slots stay empty in the sheet, so without an entry here the banner would
+# skip the date as if there were no meeting.
+SPECIAL_SESSIONS = {
+    date(2027, 1, 11): "PIs' presentation",
+}
 
 # Find the first row that hasn't passed yet
 for idx, row in df.iterrows():
@@ -278,14 +286,27 @@ for idx, row in df.iterrows():
         continue
 
     # Skip rows with nobody presenting (holidays, no meeting)
-    if not any(str(row.get(s, "")).strip() not in ("", "nan", "None")
-               for s in ["Slot 1", "Slot 2", "Slot 3", "Slot 4"]):
+    special = SPECIAL_SESSIONS.get(row_date)
+    if special is None and not any(str(row.get(s, "")).strip() not in ("", "nan", "None")
+                                   for s in ["Slot 1", "Slot 2", "Slot 3", "Slot 4"]):
         continue
 
     upcoming_row = row
+    upcoming_special = special
     break
 
-if upcoming_row is not None:
+if upcoming_row is not None and upcoming_special:
+    st.markdown(f"### Next meeting: **{upcoming_row['Date']}**")
+    st.markdown(
+        f'<div style="background-color: #444444; color: white; '
+        f'padding: 20px; border-radius: 10px; text-align: center; '
+        f'box-shadow: 0px 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px;">'
+        f'<h3 style="margin: 0; color: white; padding: 0;">{upcoming_special}</h3>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
+    st.markdown("---")
+elif upcoming_row is not None:
     st.markdown(f"### Next meeting: **{upcoming_row['Date']}**")
     banner_cols = st.columns(4)
     slots = ["Slot 1", "Slot 2", "Slot 3", "Slot 4"]
